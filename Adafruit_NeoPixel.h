@@ -265,11 +265,15 @@ public:
     // stall for 30+ minutes, or having to document and frequently remind
     // and/or provide tech support explaining an unintuitive need for
     // show() calls at least once an hour.
+#ifdef ARDUINO_AVR_MEGA2560
+    return true;
+#else
     uint32_t now = micros();
     if (endTime > now) {
       endTime = now;
     }
     return (now - endTime) >= 300L;
+#endif
   }
   /*!
     @brief   Get a pointer directly to the NeoPixel data buffer in RAM.

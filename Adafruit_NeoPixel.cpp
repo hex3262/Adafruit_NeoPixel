@@ -3412,7 +3412,11 @@ if(is800KHz) {
   interrupts();
 #endif
 
+#ifdef ARDUINO_AVR_MEGA2560
+  _delay_us(300);
+#else
   endTime = micros(); // Save EOD time for latch on next call
+#endif
 }
 
 /*!
